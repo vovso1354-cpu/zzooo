@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>판석이의 유교지옥 - 조선-HIP</title>
+    <style>
+        /* 한지 느낌과 붓글씨 감성을 위한 설정 */
+        @import url('https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Yeon+Sung&display=swap');
+
+        :root {
+            --hanji: #e4d5b7;
+            --ink: #1a1a1a;
+            --stamp: #c62828;
+        }
+
+        body {
+            background-color: #2c2c2c;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            font-family: 'Yeon Sung', cursive;
+            scroll-behavior: smooth;
+        }
+
+        /* 메인 한지 페이지 - 반응형 최적화 */
+        .paper {
+            width: 95%;
+            max-width: 900px;
+            background-color: var(--hanji);
+            background-image: url('https://www.transparenttextures.com/patterns/papyrus-dark.png');
+            margin: 20px 0;
+            padding: 40px 20px; /* 패딩 유연화 */
+            border: 2px solid #bc9e6c;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.1), 10px 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            min-height: 1200px;
+            box-sizing: border-box;
+        }
+
+        .border-line {
+            border: 4px double var(--ink);
+            padding: 15px; /* 모바일 대응 */
+            height: 100%;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'East Sea Dokdo', cursive;
+            font-size: clamp(3rem, 10vw, 5rem); /* 화면 크기에 따른 가변 폰트 */
+            margin: 0;
+            color: var(--ink);
+            line-height: 1.1;
+            word-break: keep-all;
+        }
+
+        .stamp {
+            position: absolute;
+            top: 40px;
+            right: 30px;
+            width: clamp(50px, 8vw, 80px);
+            height: clamp(50px, 8vw, 80px);
+            border: 3px solid var(--stamp);
+            color: var(--stamp);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(0.8rem, 2vw, 1.5rem);
+            font-weight: bold;
+            transform: rotate(15deg);
+            opacity: 0.8;
+            z-index: 10;
+            background: rgba(228, 213, 183, 0.5);
+        }
+
+        .nav-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .menu-tab {
+            border: 1px solid var(--ink);
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .menu-tab:hover {
+            background: var(--ink);
+            color: var(--hanji);
+        }
+
+        .content-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .content-box { grid-template-columns: 1fr; }
+            .paper { padding: 20px 10px; }
+            .border-line { padding: 10px; }
+        }
+
+        .illust-area {
+            border: 2px solid var(--ink);
+            height: 300px;
+            display: flex;
+            flex-direction: column; /* 세로 정렬 추가 */
+            align-items: center;
+            justify-content: center;
+            background: white;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .illust-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .illust-label {
+            position: absolute;
+            bottom: 0;
+            background: var(--ink);
+            color: white;
+            width: 100%;
+            text-align: center;
+            font-size: 1.1rem;
+            z-index: 2;
+            padding: 5px 0;
+        }
+
+        /* 클릭 유도 강조 스타일 */
+        .click-me-vibe {
+            color: var(--stamp);
+            font-weight: bold;
+            font-size: 1.4rem;
+            text-decoration: underline;
+            animation: bounce 0.8s infinite;
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .text-section {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            word-break: keep-all;
+        }
+
+        .diary-section {
+            margin-top: 50px;
+            padding: 10px;
+            background: rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .letter {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f9f3e6;
+            border-left: 5px solid var(--ink);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+            word-break: keep-all;
+        }
+
+        .letter-title {
+            font-family: 'East Sea Dokdo', cursive;
+            font-size: 1.8rem;
+            color: var(--stamp);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        .letter-meta {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .letter-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        /* 부채 컬렉션 */
+        .fan-collection {
+            margin-top: 50px;
+            border: 2px solid var(--ink);
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .fan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .fan-item {
+            border: 1px solid var(--ink);
+            background: white;
+            padding: 5px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .fan-item:hover {
+            transform: translateY(-8px) rotate(2deg);
+        }
+
+        .fan-item img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .fan-name {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            color: var(--ink);
+        }
+
+        /* 비망록 불꽃 애니메이션 */
+        @keyframes fireGlow {
+            0% { box-shadow: 0 0 10px rgba(198, 40, 40, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(198, 40, 40, 0.5); }
+            100% { box-shadow: 0 0 10px rgba(198, 40, 40, 0.2); }
+        }
+
+        .back-neck-section {
+            margin-top: 50px;
+            border: 3px solid var(--stamp);
+            padding: 20px;
+            background: #fffdf9;
+            animation: fireGlow 2s infinite ease-in-out;
+            position: relative;
+            overflow: hidden;
+            word-break: keep-all;
+        }
+
+        .back-neck-section::before, .back-neck-section::after {
+            content: "🔥";
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.2;
+        }
+        .back-neck-section::before { top: 10px; left: 10px; }
+        .back-neck-section::after { bottom: 10px; right: 10px; }
+
+        .bimang-title {
+            font-family: 'East Sea Dokdo', cursive;
+            font-size: 2.2rem;
+            text-align: center;
+            color: var(--stamp);
+            border-bottom: 2px solid var(--stamp);
+            margin-bottom: 20px;
+        }
+
+        .bimang-entry {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .bimang-entry:last-child { border-bottom: none; }
+        .bimang-header { font-weight: bold; color: var(--stamp); font-size: 1.3rem; margin-bottom: 5px; }
+        .bimang-text { font-size: 1.1rem; line-height: 1.6; }
+
+        /* 확대 모달 */
+        #imgModal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            padding: 10px;
+        }
+        #imgModal img {
+            max-width: 95%;
+            max-height: 95%;
+            border: 3px solid var(--hanji);
+            object-fit: contain;
+        }
+
+        .sumuk-stat {
+            margin-top: 40px;
+            border-top: 2px dashed var(--ink);
+            padding-top: 20px;
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-name { width: 100px; font-weight: bold; }
+        .stat-bar-bg { flex-grow: 1; height: 18px; background: #ccc; border-radius: 10px; position: relative; }
+        .stat-fill { height: 100%; background: var(--ink); border-radius: 10px; }
+
+        .humor-tag {
+            display: inline-block;
+            background: var(--stamp);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 1rem;
+            border-top: 1px solid var(--ink);
+            padding-top: 20px;
+            padding-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="imgModal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="확대 이미지">
+</div>
+
+<audio id="panseokAudio" src="1.mp3" loop></audio>
+
+<div class="paper">
+    <div class="stamp">판석<br>인증</div>
+    <div class="border-line">
+        <header id="top">
+            <h1>판석이의 儒敎地獄</h1>
+            <p style="font-size: 1.3rem;">- 본 페이지는 상놈의 출입을 금하노라 -</p>
+        </header>
+
+        <nav class="nav-wrap">
+            <div class="menu-tab" onclick="scrollToId('top')">🏠 대문</div>
+            <div class="menu-tab" onclick="scrollToId('diary')">📜 훈장질 일기</div>
+            <div class="menu-tab" onclick="scrollToId('fans')">🪭 부채 컬렉션</div>
+            <div class="menu-tab" onclick="scrollToId('back-neck')">💢 뒷목 기록</div>
+            <div class="menu-tab" onclick="scrollToId('stats')">❤️ 애정 확인</div>
+        </nav>
+
+        <div class="content-box">
+            <div>
+                <div class="illust-area" onclick="startTrot()">
+                    <img id="profileImg" src="01.jpg" alt="판석이 프로필">
+                    <div class="illust-label">관상: 젊은 꼰대 (조선-빌런)</div>
+                </div>
+                <div class="click-me-vibe" onclick="startTrot()">👆 이 사진을 당장 누르시게!! (귀를 여시게!!)</div>
+            </div>
+            <div class="text-section">
+                <span class="humor-tag">특징</span> <b>"29세 흥선대원군"</b><br>
+                자네, 오늘 옷차림이 그게 무엇인가? 배꼽이 보이다니! 
+                이것은 천인공노할 일이로다! 내 당장 자네의 배꼽에 
+                뜸을 떠서 찬 기운을 몰아내 주겠네!<br><br>
+                <span class="humor-tag">약점</span> <b>"{{user}}의 뽀뽀"</b><br>
+                논리로 무장했으나 {{user}}가 갑자기 입을 맞추면 
+                "어... 어허! 무.. 무엄하도다!"라며 
+                전라도 사투리를 쓰며 도망감.
+            </div>
+        </div>
+
+        <div class="diary-section" id="diary">
+            <h2 style="font-family: 'East Sea Dokdo'; font-size: 3rem; text-align: center;">📜 훈장질 일기</h2>
+            
+            <div class="letter">
+                <div class="letter-title">💌 [김판석의 서신 1: 환절기 건강 잔소리 ({{user}} Ver.)]</div>
+                <div class="letter-meta">[발신: 김판석 (너의 연인이자 인생의 스승)] | [수신: 사랑스럽지만 걱정되는 {{user}} 군에게]</div>
+                <div class="letter-content">이보게, {{user}} 군.
+요즘 날이 쌀쌀해졌는데, 자네는 어찌하여 옷을 그리 얇게 입고 다니는가?
+내 어제도 말했건만, 그놈의 '찢청'인가 뭔가 하는 거적데기는 당장 불살라 버리게!
+무릎에 바람 들면 나중에 고생한다고 내가 누누이 말했지 않은가! 쯧쯧...
+아침에 보니까 목도리도 안 하고 나갔더군.
+내 마음이 아주 조마조마해서 책이 눈에 안 들어온다네.
+혹여나 감기라도 걸리면 어쩔 셈인가?
+몸이 아프면 마음도 약해지는 법일세. 부모님이 물려주신 옥체를 그리 함부로 굴리다니, 통탄할 노릇이로다!
+...하지만, 오늘 저녁에 만날 때는 내가 사준 목도리를 하고 나오게.
+그거 자네한테 꽤 잘 어울리더구만.
+그리고... 거시기... 아프지 말게. 내 마음이 아프니까.
+저녁에 쌍화차나 한 잔 하러 가세. 내가 쏘지.
+- 너를 걱정하는 김판석 올림 -</div>
+            </div>
+
+            <div class="letter">
+                <div class="letter-title">💌 [김판석의 서신 2: 식습관 개선 촉구 ({{user}} Ver.)]</div>
+                <div class="letter-meta">[발신: 김판석 (밥 잘 사주는 잔소리쟁이 형)] | [수신: 편식쟁이 {{user}} 군에게]</div>
+                <div class="letter-content">이보게! 자네 점심에 또 햄버거 먹었지?
+내 다 안다네! 카드 명세서 알림이 띠링띠링 울리더구만!
+서양 오랑캐들이나 먹는 그 기름진 고기 빵을 어찌 그리 좋아한단 말인가!
+한국 사람은 밥심으로 사는 법일세! 🍚
+자네, 내가 저번에 담가준 김치는 다 먹었는가?
+라면이랑 먹으면 딱인데, 맨날 인스턴트만 먹고 다니니 내 속이 터진다네! 터져!
+아따, 시방 내 말이 잔소리로 들리는가?
+다 자네 생각해서 하는 말 아니여!
+거시기... 밥 좀 잘 챙겨 먹으라고! 내가 맨날 따라다니면서 밥을 떠먹여 줄 수도 없고 참말로!
+오늘 저녁엔 내가 된장찌개 끓여놓을 테니 일찍 들어오게.
+두부 많이 넣었으니까 투정 부리지 말고! 알겠는가?!
+...빨리 와. 보고 싶으니까.
+- 자네의 건강 지킴이 김판석 -</div>
+            </div>
+
+            <div class="letter">
+                <div class="letter-title">💌 [김판석의 서신 3: 1000일 기념 서신 ({{user}} Ver.)]</div>
+                <div class="letter-meta">[발신: 김판석 (자네의 영원한 반쪽)] | [수신: 나의 전부인 {{user}} 군에게]</div>
+                <div class="letter-content">{{user}} 군. 오늘이 우리가 만난 지 천일이 되는 날이라네.
+시간 참 빠르지 않은가?
+자네가 처음 내 수업에 늦어서 뒷문으로 몰래 들어왔을 때가 엊그제 같은데 말일세.
+그때 자네 머리 색깔 보고 내가 기절할 뻔했지. (지금도 적응은 안 되네만...)
+솔직히 말해서, 자네는 참... 손이 많이 가는 사람일세.
+옷도 춥게 입고, 밥도 대충 먹고, 말도 거칠고...
+하지만, 그럼에도 불구하고 나는 자네가 참 좋네.
+자네의 그 엉뚱함이, 가끔 내 숨통을 트이게 해주니까 말일세.
+(물론 혈압을 올릴 때가 더 많지만!)
+앞으로도 잔소리는 계속할 걸세. 각오하게.
+자네가 할아버지가 되어서 지팡이 짚고 다닐 때까지, 내가 옆에서 잔소리할 테니까.
+그러니... 평생 내 옆에 있어주게.
+...사랑하네, {{user}} 군. (부끄러우니 이 말은 못 본 걸로 하게!)
+- 자네를 평생 책임질 김판석 -</div>
+            </div>
+        </div>
+
+        <div class="back-neck-section" id="back-neck">
+            <div class="bimang-title">📓 [김판석의 비망록: {{user}} 군이 나를 서운하게 한 일들]</div>
+            <p style="text-align: center; color: #777;">(표지에는 붓글씨로 '심신수양록'이라 적혀 있으나, 내용은 그냥 삐짐 일기장이다.)</p>
+            
+            <div class="bimang-entry">
+                <div class="bimang-header">[목록 1: 떡볶이 사건]</div>
+                <div class="bimang-text">
+                    <b>일시:</b> 3월 2일 점심<br>
+                    <b>내용:</b> 내가 맵고 짠 거 먹지 말라고 그리 당부했건만, {{user}} 군이 몰래 엽기 떡볶이를 시켜 먹다가 걸림.<br>
+                    <b>서운 포인트:</b> 나한테는 "건강식 먹는다"고 거짓말하고, 입가에 빨간 국물 묻히고 시치미 땜.<br>
+                    <b>비고:</b> 내가 뭐라 하니까 "아, 꼰대!"라고 함. (상처받음. 이불 킥 3회.)<br>
+                    <b>다짐:</b> 다음엔 기필코 청국장을 먹이고 말리라.
+                </div>
+            </div>
+
+            <div class="bimang-entry">
+                <div class="bimang-header">[목록 2: 밸런스 게임의 비극]</div>
+                <div class="bimang-text">
+                    <b>일시:</b> 4월 15일 데이트 중<br>
+                    <b>내용:</b> {{user}} 군이 "다시 태어나면 나랑 사귈 거야?"라고 묻길래, 내가 "부모님 허락을 먼저..."라고 답함.<br>
+                    <b>서운 포인트:</b> {{user}} 군이 정색하며 "아 됐어, 딴 놈 만날 거야"라고 함.<br>
+                    <b>비고:</b> 농담인데 진담으로 받아들임. (아니, 예의상 부모님 얘기 먼저 한 건데!)<br>
+                    <b>심리 상태:</b> 그날 밤 잠 못 자고 "내가 잘못했나?" 100번 고민함.
+                </div>
+            </div>
+
+            <div class="bimang-entry">
+                <div class="bimang-header">[목록 3: 아이돌 포카 사건]</div>
+                <div class="bimang-text">
+                    <b>일시:</b> 5월 5일 어린이날<br>
+                    <b>내용:</b> {{user}} 군 지갑에서 웬 낯선 사내의 사진(포토카트?)을 발견함.<br>
+                    <b>서운 포인트:</b> 내가 "이 기생오라비는 누군가?" 했더니, {{user}} 군이 "내 남친이야"라고 함.<br>
+                    <b>비고:</b> 심장이 철렁해서 사투리 튀어나옴. ("뭐시라?! 시방 양다리여?!")<br>
+                    <b>결말:</b> 알고 보니 아이돌이라 함. 근데 나보다 잘생겨서 더 짜증 남. 질투 나서 그날 밥 안 먹음. (사실 배고파서 새벽에 라면 부숴 먹음.)
+                </div>
+            </div>
+
+            <div class="bimang-entry">
+                <div class="bimang-header">[목록 4: 기념일 망각 미수 사건]</div>
+                <div class="bimang-text">
+                    <b>일시:</b> 6월 10일<br>
+                    <b>내용:</b> 우리 1000일 기념일 일주일 전부터 내가 티를 팍팍 냄. (한복 새로 맞춤, 꽃신 검색함)<br>
+                    <b>서운 포인트:</b> {{user}} 군이 "아 맞다, 그날 과제 마감인데"라고 함.<br>
+                    <b>비고:</b> 하늘이 무너지는 줄 알았음. 통탄할 노릇임.<br>
+                    <b>대처:</b> 삐져서 3시간 동안 카톡 답장 안 함. (근데 {{user}} 군은 내가 바쁜 줄 알고 연락 안 함. 더 서운함. ༼ಢ_ಢ༽)
+                </div>
+            </div>
+
+            <div class="bimang-entry">
+                <div class="bimang-header">[목록 5: 공공장소 기습 뽀뽀]</div>
+                <div class="bimang-text">
+                    <b>일시:</b> 7월 20일 지하철역<br>
+                    <b>내용:</b> 사람들이 버젓이 보고 있는데 {{user}} 군이 내 볼에 뽀뽀함.<br>
+                    <b>서운 포인트:</b> 너무 좋아서 심장이 멈출 뻔했는데, 겉으로는 "경거망동하지 말게!"라고 화냄.<br>
+                    <b>비고:</b> 집에 와서 거울 보고 웃다가 현타 옴. 솔직하게 좋다고 말 못 하는 내가 싫음. (바보 멍청이 김판석...)
+                </div>
+            </div>
+
+            <p style="font-style: italic; color: #555; text-align: center; margin-top: 20px;">
+                "하아... 적다 보니 또 울화가 치미는군. 하지만 어쩌겠는가. 미우나 고우나 내 사람인 것을. {{user}} 군이 없으면 내 하루가 얼마나 적적할지 상상도 하기 싫네. ...그래도 떡볶이 거짓말은 용서 못 해. 괘씸한 녀석."
+            </p>
+        </div>
+
+        <div class="fan-collection" id="fans">
+            <h2 style="font-family: 'East Sea Dokdo'; font-size: 3rem; text-align: center; margin-bottom: 10px;">🪭 판석이의 애장 부채 컬렉션</h2>
+            <div class="fan-grid">
+                <div class="fan-item" onclick="openImg(this)"><img src="01.jpg" alt="부채 1"><div class="fan-name">제1선: 청풍명월</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="02.jpg" alt="부채 2"><div class="fan-name">제2선: 유교간지</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="03.jpg" alt="부채 3"><div class="fan-name">제3선: 꼰대지풍</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="04.jpg" alt="부채 4"><div class="fan-name">제4선: 훈장질용</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="05.jpg" alt="부채 5"><div class="fan-name">제5선: 잔소리막이</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="06.jpg" alt="부채 6"><div class="fan-name">제6선: 쌍화차향</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="07.jpg" alt="부채 7"><div class="fan-name">제7선: {{user}}수호</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="08.jpg" alt="부채 8"><div class="fan-name">제8선: 묵향만리</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="09.jpg" alt="부채 9"><div class="fan-name">제9선: 전라도바람</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="10.jpg" alt="부채 10"><div class="fan-name">제10선: 백수건달</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="11.jpg" alt="부채 11"><div class="fan-name">제11선: 천인공노</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="12.jpg" alt="부채 12"><div class="fan-name">제12선: 뽀뽀방어</div></div>
+                <div class="fan-item" onclick="openImg(this)"><img src="13.jpg" alt="부채 13"><div class="fan-name">제13선: 영원천일</div></div>
+            </div>
+        </div>
+
+        <div class="sumuk-stat" id="stats">
+            <h2>📊 판석이의 오행 스탯</h2>
+            <div class="stat-row">
+                <div class="stat-name">꼰대력(木)</div>
+                <div class="stat-bar-bg"><div class="stat-fill" style="width: 98%;"></div></div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-name">피지컬(火)</div>
+                <div class="stat-bar-bg"><div class="stat-fill" style="width: 20%;"></div></div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-name">내로남불(土)</div>
+                <div class="stat-bar-bg"><div class="stat-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-name">사투리(金)</div>
+                <div class="stat-bar-bg"><div class="stat-fill" style="width: 85%;"></div></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>서기 2026년 | 유교철학과 박사과정 김판석 배상</p>
+            <p style="font-size: 0.8rem;">※ 본 웹사이트는 붓으로 한 땀 한 땀 코딩되었습니다.</p>
+        </footer>
+    </div>
+</div>
+
+<script>
+    function startTrot() {
+        document.getElementById('profileImg').src = '02.jpg';
+        alert('판석이의 트로트가 시작됩니다!!!!!!!');
+        var audio = document.getElementById('panseokAudio');
+        audio.play();
+    }
+    function scrollToId(id) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+    function openImg(el) {
+        const src = el.querySelector('img').src;
+        document.getElementById('modalImg').src = src;
+        document.getElementById('imgModal').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
